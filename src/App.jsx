@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
 import Navbar from './components/Navbar.jsx';
+import BottomNav from './components/BottomNav.jsx';
 import LoadingSpinner from './components/LoadingSpinner.jsx';
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
@@ -39,7 +40,8 @@ function AppLayout({ children }) {
   return (
     <div className="min-h-screen bg-dark-50 dark:bg-dark-950">
       <Navbar />
-      <main className="pb-8">{children}</main>
+      <main className="biq-page biq-container">{children}</main>
+      <BottomNav />
     </div>
   );
 }

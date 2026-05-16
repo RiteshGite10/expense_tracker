@@ -20,14 +20,9 @@ export default function Login() {
     e.preventDefault();
     setError('');
     setLoading(true);
-
     try {
       if (isRegister) {
-        if (!form.name.trim()) {
-          setError('Please enter your name.');
-          setLoading(false);
-          return;
-        }
+        if (!form.name.trim()) { setError('Please enter your name.'); setLoading(false); return; }
         await register(form.name, form.email, form.password);
       } else {
         await login(form.email, form.password);
@@ -46,65 +41,83 @@ export default function Login() {
   };
 
   return (
-    <div className={`min-h-screen flex items-center justify-center p-4 relative overflow-hidden ${isDark ? 'gradient-bg-dark' : 'bg-gradient-to-br from-primary-50 via-white to-primary-100'}`}>
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 rounded-full bg-primary-500/10 blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 rounded-full bg-accent-500/10 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-primary-400/5 blur-3xl" />
+    <div className={`min-h-screen flex ${isDark ? 'bg-dark-950' : 'bg-dark-50'}`}>
+      {/* Left decorative panel - desktop only */}
+      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden gradient-bg items-center justify-center">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-20 left-20 w-72 h-72 rounded-full border border-white/30" />
+          <div className="absolute bottom-32 right-16 w-48 h-48 rounded-full border border-white/20" />
+          <div className="absolute top-1/2 left-1/3 w-96 h-96 rounded-full border border-white/10" />
+        </div>
+        <div className="relative z-10 text-center px-12">
+          <div className="w-20 h-20 rounded-2xl bg-white/15 flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
+            <span className="text-white text-4xl font-black">B</span>
+          </div>
+          <h2 className="text-4xl font-bold text-white mb-3 tracking-tight">Budget IQ</h2>
+          <p className="text-white/70 text-lg max-w-sm mx-auto leading-relaxed">
+            Smart expense tracking powered by AI. Take control of your finances.
+          </p>
+        </div>
       </div>
 
-      {/* Theme toggle */}
-      <div className="absolute top-4 right-4 z-10">
-        <ThemeToggle />
-      </div>
+      {/* Right form panel */}
+      <div className="flex-1 flex items-center justify-center p-6 relative">
+        <div className="absolute top-4 right-4 z-10">
+          <ThemeToggle />
+        </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 30, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.5, type: 'spring' }}
-        className="w-full max-w-md relative z-10"
-      >
-        <div className="glass rounded-2xl p-8 shadow-2xl">
-          {/* Header */}
-          <div className="text-center mb-8">
-            <motion.div
-              className="w-16 h-16 rounded-2xl gradient-bg flex items-center justify-center mx-auto mb-4 shadow-lg"
-              initial={{ rotate: -10 }}
-              animate={{ rotate: 0 }}
-              transition={{ type: 'spring', stiffness: 200 }}
-            >
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="w-full max-w-md"
+        >
+          {/* Mobile logo */}
+          <div className="lg:hidden text-center mb-8">
+            <div className="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center mx-auto mb-3 shadow-lg shadow-primary-500/20">
               <span className="text-white text-2xl font-black">B</span>
-            </motion.div>
+            </div>
+            <h1 className="text-2xl font-bold text-dark-900 dark:text-white tracking-tight">
+              Budget<span className="text-primary-500">IQ</span>
+            </h1>
+          </div>
 
-            <h1 className="text-3xl font-black gradient-text mb-1">BUDGET IQ</h1>
-            <p className="text-dark-500 dark:text-dark-400 text-sm">
-              Smart Expense Tracker
+          {/* Header */}
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold text-dark-900 dark:text-white tracking-tight">
+              {isRegister ? 'Create account' : 'Welcome back'}
+            </h1>
+            <p className="text-dark-400 dark:text-dark-500 text-sm mt-1">
+              {isRegister ? 'Start tracking your expenses today' : 'Sign in to continue to Budget IQ'}
             </p>
           </div>
 
           {/* Tab Toggle */}
-          <div className="flex bg-dark-100 dark:bg-dark-800 rounded-xl p-1 mb-6">
+          <div className="flex bg-dark-100 dark:bg-dark-800 rounded-xl p-1 mb-5">
             <button
               onClick={() => { setIsRegister(false); setError(''); }}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all ${!isRegister ? 'bg-white dark:bg-dark-700 shadow-sm text-primary-600 dark:text-primary-400' : 'text-dark-500 dark:text-dark-400'}`}
+              className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${
+                !isRegister ? 'bg-white dark:bg-dark-700 shadow-sm text-dark-900 dark:text-white' : 'text-dark-400'
+              }`}
             >
               Sign In
             </button>
             <button
               onClick={() => { setIsRegister(true); setError(''); }}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all ${isRegister ? 'bg-white dark:bg-dark-700 shadow-sm text-primary-600 dark:text-primary-400' : 'text-dark-500 dark:text-dark-400'}`}
+              className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${
+                isRegister ? 'bg-white dark:bg-dark-700 shadow-sm text-dark-900 dark:text-white' : 'text-dark-400'
+              }`}
             >
               Sign Up
             </button>
           </div>
 
-          {/* Error Message */}
+          {/* Error */}
           {error && (
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-4 p-3 rounded-xl bg-danger-500/10 border border-danger-500/20 text-danger-500 text-sm text-center"
+              className="mb-4 p-3 rounded-xl bg-danger-500/8 border border-danger-500/20 text-danger-500 text-sm text-center"
             >
               {error}
             </motion.div>
@@ -112,16 +125,9 @@ export default function Login() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Name field (register only) */}
             {isRegister && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-              >
-                <label className="block text-sm font-medium text-dark-600 dark:text-dark-300 mb-1.5">
-                  Full Name
-                </label>
+              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}>
+                <label className="text-sm font-medium text-dark-600 dark:text-dark-300 mb-1.5 block">Full Name</label>
                 <div className="relative">
                   <IoPerson className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark-400" />
                   <input
@@ -130,17 +136,14 @@ export default function Login() {
                     value={form.name}
                     onChange={handleChange('name')}
                     placeholder="John Doe"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-dark-50 dark:bg-dark-800 border border-dark-200 dark:border-dark-700 text-dark-800 dark:text-dark-100 placeholder-dark-400 text-sm"
+                    className="biq-input pl-10"
                   />
                 </div>
               </motion.div>
             )}
 
-            {/* Email */}
             <div>
-              <label className="block text-sm font-medium text-dark-600 dark:text-dark-300 mb-1.5">
-                Email Address
-              </label>
+              <label className="text-sm font-medium text-dark-600 dark:text-dark-300 mb-1.5 block">Email</label>
               <div className="relative">
                 <IoMail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark-400" />
                 <input
@@ -150,16 +153,13 @@ export default function Login() {
                   onChange={handleChange('email')}
                   placeholder="you@email.com"
                   required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-dark-50 dark:bg-dark-800 border border-dark-200 dark:border-dark-700 text-dark-800 dark:text-dark-100 placeholder-dark-400 text-sm"
+                  className="biq-input pl-10"
                 />
               </div>
             </div>
 
-            {/* Password */}
             <div>
-              <label className="block text-sm font-medium text-dark-600 dark:text-dark-300 mb-1.5">
-                Password
-              </label>
+              <label className="text-sm font-medium text-dark-600 dark:text-dark-300 mb-1.5 block">Password</label>
               <div className="relative">
                 <IoLockClosed className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-dark-400" />
                 <input
@@ -170,7 +170,7 @@ export default function Login() {
                   placeholder="••••••••"
                   required
                   minLength={6}
-                  className="w-full pl-10 pr-11 py-3 rounded-xl bg-dark-50 dark:bg-dark-800 border border-dark-200 dark:border-dark-700 text-dark-800 dark:text-dark-100 placeholder-dark-400 text-sm"
+                  className="biq-input pl-10 pr-10"
                 />
                 <button
                   type="button"
@@ -182,14 +182,12 @@ export default function Login() {
               </div>
             </div>
 
-            {/* Submit */}
             <motion.button
               id="login-submit"
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl gradient-bg text-white font-semibold text-sm shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full biq-btn biq-btn-primary py-3 text-sm disabled:opacity-60 disabled:cursor-not-allowed"
               whileTap={{ scale: 0.98 }}
-              whileHover={{ scale: 1.01 }}
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -206,8 +204,7 @@ export default function Login() {
             </motion.button>
           </form>
 
-          {/* Footer text */}
-          <p className="text-center text-xs text-dark-400 dark:text-dark-500 mt-6">
+          <p className="text-center text-xs text-dark-400 mt-6">
             {isRegister ? 'Already have an account?' : "Don't have an account?"}{' '}
             <button
               onClick={() => { setIsRegister(!isRegister); setError(''); }}
@@ -216,8 +213,8 @@ export default function Login() {
               {isRegister ? 'Sign In' : 'Sign Up'}
             </button>
           </p>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 }

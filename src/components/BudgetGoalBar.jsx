@@ -10,9 +10,9 @@ export default function BudgetGoalBar({ dailyLimit, todaySpent }) {
   const remaining = dailyLimit - todaySpent;
 
   const getStatus = () => {
-    if (percentage >= 100) return { color: 'from-danger-500 to-danger-600', bg: '#fef2f2', bgDark: '#450a0a', label: 'Over Budget', icon: IoAlertCircle };
-    if (percentage >= 75) return { color: 'from-warning-500 to-warning-600', bg: '#fffbeb', bgDark: '#451a03', label: 'High Spending', icon: IoAlertCircle };
-    return { color: 'from-accent-500 to-accent-600', bg: '#ecfdf5', bgDark: '#052e16', label: 'On Track', icon: IoCheckmarkCircle };
+    if (percentage >= 100) return { color: '#ef4444', gradient: 'from-danger-500 to-danger-600', label: 'Over Budget', icon: IoAlertCircle };
+    if (percentage >= 75) return { color: '#f59e0b', gradient: 'from-warning-400 to-warning-500', label: 'High Spending', icon: IoAlertCircle };
+    return { color: '#10b981', gradient: 'from-accent-500 to-accent-600', label: 'On Track', icon: IoCheckmarkCircle };
   };
 
   const status = getStatus();
@@ -20,61 +20,50 @@ export default function BudgetGoalBar({ dailyLimit, todaySpent }) {
 
   return (
     <motion.div
-      className="card p-6 border border-primary-500/20"
-      initial={{ opacity: 0, y: 20 }}
+      className="biq-card p-5"
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
+      transition={{ duration: 0.35 }}
     >
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-lg font-bold text-dark-800 dark:text-dark-100">Daily Budget</h3>
-          <p className="text-xs text-dark-500 dark:text-dark-400 mt-1">Spending limit for today</p>
+          <h3 className="text-sm font-bold text-dark-800 dark:text-dark-100">Daily Budget</h3>
+          <p className="text-[11px] text-dark-400 dark:text-dark-500 mt-0.5">Today's spending limit</p>
         </div>
-        <motion.div
-          className={`px-4 py-2 rounded-lg bg-gradient-to-r ${status.color} text-white flex items-center gap-2`}
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 200 }}
+        <div
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-white text-[11px] font-semibold"
+          style={{ background: status.color }}
         >
-          <StatusIcon className="w-4 h-4" />
-          <span className="text-sm font-semibold">{status.label}</span>
-        </motion.div>
+          <StatusIcon className="w-3 h-3" />
+          {status.label}
+        </div>
       </div>
 
-      {/* Progress Bar */}
+      {/* Progress */}
       <div className="mb-4">
-        <div className="w-full h-4 rounded-full bg-dark-100 dark:bg-dark-800 overflow-hidden border border-dark-200 dark:border-dark-700">
+        <div className="w-full h-2.5 rounded-full bg-dark-100 dark:bg-dark-800 overflow-hidden">
           <motion.div
-            className={`h-full bg-gradient-to-r ${status.color} rounded-full`}
+            className={`h-full bg-gradient-to-r ${status.gradient} rounded-full`}
             initial={{ width: 0 }}
             animate={{ width: `${percentage}%` }}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
+            transition={{ duration: 1, ease: 'easeOut' }}
           />
         </div>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
-        <div className="p-3 rounded-lg bg-dark-50 dark:bg-dark-900 border border-dark-200 dark:border-dark-700">
-          <p className="text-xs text-dark-500 dark:text-dark-400 font-medium">Spent</p>
-          <p className="text-lg font-bold text-dark-900 dark:text-white mt-1">{formatCurrency(todaySpent)}</p>
+      {/* Stats row */}
+      <div className="flex items-center justify-between text-xs">
+        <div>
+          <span className="text-dark-400 dark:text-dark-500">Spent </span>
+          <span className="font-bold text-dark-800 dark:text-dark-100">{formatCurrency(todaySpent)}</span>
         </div>
-        <div className="p-3 rounded-lg bg-dark-50 dark:bg-dark-900 border border-dark-200 dark:border-dark-700">
-          <p className="text-xs text-dark-500 dark:text-dark-400 font-medium">Limit</p>
-          <p className="text-lg font-bold text-dark-900 dark:text-white mt-1">{formatCurrency(dailyLimit)}</p>
-        </div>
-        <div className="p-3 rounded-lg bg-accent-500/10 dark:bg-accent-500/20 border border-accent-500/30">
-          <p className="text-xs text-accent-600 dark:text-accent-400 font-medium">Remaining</p>
-          <p className={`text-lg font-bold mt-1 ${isOver ? 'text-danger-600 dark:text-danger-400' : 'text-accent-600 dark:text-accent-400'}`}>
+        <div className="font-bold text-lg gradient-text">{Math.round(percentage)}%</div>
+        <div className="text-right">
+          <span className="text-dark-400 dark:text-dark-500">Left </span>
+          <span className={`font-bold ${isOver ? 'text-danger-500' : 'text-accent-500'}`}>
             {formatCurrency(Math.max(0, remaining))}
-          </p>
+          </span>
         </div>
-      </div>
-
-      {/* Percentage */}
-      <div className="mt-4 text-center">
-        <p className="text-3xl font-bold gradient-text">{Math.round(percentage)}%</p>
-        <p className="text-xs text-dark-500 dark:text-dark-400 mt-1">of daily limit used</p>
       </div>
     </motion.div>
   );

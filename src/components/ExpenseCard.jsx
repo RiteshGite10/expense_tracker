@@ -24,67 +24,57 @@ export default function ExpenseCard({ expense, index = 0, onDelete }) {
 
   return (
     <motion.div
-      className="card p-5 flex items-center gap-4 border-l-4 group"
-      style={{ borderLeftColor: category.color }}
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: index * 0.05, duration: 0.3 }}
-      whileHover={{ scale: 1.01, boxShadow: '0 10px 25px rgba(0,0,0,0.1)' }}
+      className="biq-card px-4 py-3.5 flex items-center gap-3.5 group"
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.04, duration: 0.25 }}
       layout
     >
-      <motion.div
-        className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+      {/* Category Icon */}
+      <div
+        className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
         style={{
           backgroundColor: isDark ? category.bgDark : category.bgLight,
           color: category.color,
         }}
-        whileHover={{ scale: 1.1, rotate: 5 }}
       >
-        <Icon className="w-6 h-6" />
-      </motion.div>
+        <Icon className="w-5 h-5" />
+      </div>
 
+      {/* Content */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="font-semibold text-dark-800 dark:text-dark-100 truncate text-base">
+          <h4 className="font-semibold text-dark-800 dark:text-dark-100 text-sm truncate">
             {expense.category}
           </h4>
-          <span className="font-bold text-lg text-dark-900 dark:text-white whitespace-nowrap bg-gradient-to-r from-primary-500/20 to-primary-600/20 px-3 py-1 rounded-lg">
+          <span className="font-bold text-sm text-dark-900 dark:text-white whitespace-nowrap">
             {formatCurrency(expense.amount)}
           </span>
         </div>
-        <div className="flex items-center justify-between gap-2 mt-2">
-          <p className="text-sm text-dark-500 dark:text-dark-400 truncate">
-            {expense.notes ? expense.notes : <span className="italic">No notes</span>}
+        <div className="flex items-center justify-between gap-2 mt-0.5">
+          <p className="text-xs text-dark-400 dark:text-dark-500 truncate">
+            {expense.notes || <span className="italic">No notes</span>}
           </p>
-          <span className="text-xs text-dark-400 dark:text-dark-500 whitespace-nowrap font-medium">
+          <span className="text-[11px] text-dark-400 dark:text-dark-500 whitespace-nowrap">
             {formatDate(expense.date)}
           </span>
         </div>
       </div>
 
+      {/* Delete */}
       {onDelete && (
         <motion.button
           onClick={handleDelete}
           disabled={deleting}
-          className={`shrink-0 p-2.5 rounded-lg transition-all font-semibold ${
+          className={`shrink-0 p-2 rounded-lg transition-all ${
             confirming
-              ? 'bg-danger-500/20 text-danger-600 dark:text-danger-400 hover:bg-danger-500/30'
-              : 'text-dark-400 hover:text-danger-500 hover:bg-danger-500/10'
+              ? 'bg-danger-500/10 text-danger-500'
+              : 'text-dark-300 dark:text-dark-600 opacity-0 group-hover:opacity-100 hover:text-danger-500 hover:bg-danger-500/8'
           } disabled:opacity-40`}
           whileTap={{ scale: 0.9 }}
-          whileHover={{ scale: 1.1 }}
-          title={confirming ? 'Click again to confirm delete' : 'Delete expense'}
+          title={confirming ? 'Click again to confirm' : 'Delete'}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={confirming ? 'confirm' : 'delete'}
-              initial={{ opacity: 0, rotate: -180 }}
-              animate={{ opacity: 1, rotate: 0 }}
-              exit={{ opacity: 0, rotate: 180 }}
-            >
-              <IoTrash className="w-5 h-5" />
-            </motion.div>
-          </AnimatePresence>
+          <IoTrash className="w-4 h-4" />
         </motion.button>
       )}
     </motion.div>
